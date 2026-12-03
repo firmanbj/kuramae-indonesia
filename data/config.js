@@ -20,16 +20,10 @@ KI.config = {
      sudah disetujui pengurus di Google Sheet ikut tampil di Database Alumni. */
   appsScriptUrl: "",
 
-  /* Akun media sosial (opsional). */
-  instagram: "",
+  /* OAuth Client ID Google untuk login pengurus di admin.html (Sign in with Google).
+     Isi juga nilai yang sama di Script properties Apps Script → GOOGLE_CLIENT_ID. */
+  googleClientId: "",
 
-  /* Informasi kas. Rekening hanya ditampilkan bila 'account' diisi. */
-  treasury: {
-    bank: "",
-    account: "",
-    holder: "",
-    contactNote: { id: "Bendahara I: Citra (FKG UI) · Bendahara II: Firman Bagja Juangsa (FTMD ITB)",
-                   en: "Treasurer I: Citra (FKG UI) · Treasurer II: Firman Bagja Juangsa (FTMD ITB)",
-                   ja: "会計（第一）：Citra（インドネシア大学歯学部）・会計（第二）：Firman Bagja Juangsa（バンドン工科大学）" }
-  }
+  /* Akun media sosial (opsional). */
+  instagram: ""
 };

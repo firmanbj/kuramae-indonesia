@@ -8,7 +8,7 @@ KI.boards = [
     executive: [
       { role: "chair", name: "Sidik Permana", org: "FMIPA ITB", inst: "tokyotech", alumni: "sidik-permana" },
       { role: "secgen", name: "Radon Dhelika", org: "FT UI", inst: "tokyotech", alumni: "radon-dhelika" },
-      { role: "treasurer1", name: "Citra", org: "FKG UI", inst: "tmdu" },
+      { role: "treasurer1", name: "Citra Kusumasari", org: "FKG UI", inst: "tmdu", alumni: "citra-kusumasari" },
       { role: "treasurer2", name: "Firman Bagja Juangsa", org: "FTMD ITB", inst: "tokyotech", alumni: "firman-bagja-juangsa" }
     ],
     trustees: {

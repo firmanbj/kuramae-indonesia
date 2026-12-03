@@ -16,18 +16,17 @@ Situs statis (HTML + CSS + JavaScript murni, tanpa *build step*) untuk **Kuramae
 | `jadwal.html` | Agenda lalu & mendatang: filter, tampilan daftar/kalender, unduh `.ics` |
 | `alumni.html` | Database alumni: pencarian, filter, mesin waktu kampus (siapa saja yang di kampus pada tahun terpilih), kartu/lini masa/tabel, profil |
 | `daftar.html` | Formulir alumni menambah/memperbarui data sendiri (dengan pratinjau kartu) |
-| `kas.html` | Kas sukarela: saldo, KPI, grafik (otomatis bila ≥ 2 tanggal transaksi), buku kas, cara berkontribusi |
+| `admin.html` | Panel pengurus: login Google, setujui/tolak/koreksi kiriman data alumni (tidak tampil di menu; tautannya ada di footer) |
 | `404.html` | Halaman tidak ditemukan |
 
 Struktur folder:
 
 ```
 data/        ← SEMUA ISI yang rutin diperbarui (tanpa menyentuh HTML)
-  config.js    pengaturan situs (email, GitHub, Apps Script, rekening kas)
+  config.js    pengaturan situs (email, GitHub, Apps Script, login pengurus)
   alumni.js    database alumni
   events.js    agenda & dokumentasi kegiatan
   people.js    pengurus, dewan pembina, tim kerja, pendiri
-  kas.js       transaksi kas
 assets/css/style.css   sistem desain
 assets/js/             i18n.js (teks antarmuka 3 bahasa), site.js (inti), skrip per halaman
 assets/img/            logo, foto kegiatan (gallery/…/NN.jpg + thumb/), poster, foto pengurus
@@ -60,10 +59,9 @@ Untuk melihat secara lokal: buka `index.html` langsung di browser, atau jalankan
 | `siteUrl` | Alamat situs setelah online |
 | `contactEmail` | Email pengurus; tampil di footer dan mengaktifkan tombol "Kirim lewat email" |
 | `github.owner` / `github.repo` | Akun & nama repositori; mengaktifkan tombol "Kirim lewat GitHub" |
-| `appsScriptUrl` | URL Web App Google Apps Script; mengaktifkan pengiriman tanpa akun GitHub |
+| `appsScriptUrl` | URL Web App Google Apps Script; mengaktifkan pengiriman tanpa akun GitHub dan panel pengurus |
+| `googleClientId` | OAuth Client ID Google untuk login pengurus di `admin.html` |
 | `instagram` | Tautan akun Instagram (opsional) |
-| `treasury.bank/account/holder` | Rekening resmi kas; hanya tampil bila `account` diisi |
-| `treasury.contactNote` | Nama Bendahara untuk konfirmasi kontribusi |
 
 Jika belum ada yang diisi, formulir tetap bisa dipakai lewat tombol **Salin data (JSON)**, lalu dikirim ke pengurus secara manual.
 
@@ -84,13 +82,40 @@ Catatan:
 - Alumni perlu akun GitHub.
 - Jika situs tidak langsung berubah setelah commit dari workflow, buka tab Actions dan jalankan ulang *pages build and deployment*, atau lakukan commit kecil apa pun.
 
-### Jalur B — Google Sheet (tanpa akun GitHub)
+### Jalur B — Google Sheet + panel pengurus (disarankan; alumni tidak perlu akun apa pun)
 
-1. Buat Google Sheet baru → **Extensions → Apps Script** → tempel isi `tools/apps-script.gs` → Save.
-2. **Deploy → New deployment → Web app**, Execute as: *Me*, Who has access: *Anyone* → Deploy → salin URL `/exec`.
-3. Tempel URL itu ke `appsScriptUrl` di `config.js`.
-4. Kiriman masuk ke sheet `Submissions` dengan status `pending`. Ubah menjadi **`approved`** agar langsung tampil di Database Alumni (dibaca saat halaman dibuka), atau `rejected` untuk menolak.
-5. Email hanya tersimpan di sheet dan tidak pernah dikirim balik ke situs.
+Alumni cukup mengisi formulir di situs. Kiriman masuk ke Google Sheet milik asosiasi, lalu pengurus memeriksanya di **`admin.html`** dengan login akun Google. Data yang disetujui langsung tampil di Database Alumni tanpa perlu mengubah kode. Penyiapan sekali saja, sekitar 15 menit, sebaiknya memakai **akun Google asosiasi** (bukan akun pribadi) agar mudah diserahterimakan.
+
+**a. Google Sheet & Apps Script**
+
+1. Buat Google Sheet baru, mis. "Kuramae-Indonesia — Data Alumni" → **Extensions → Apps Script** → hapus isi bawaan, tempel seluruh isi `tools/apps-script.gs` → Save.
+2. **Deploy → New deployment →** pilih jenis *Web app*. Execute as: **Me**. Who has access: **Anyone** → Deploy → izinkan akses → salin URL yang berakhiran `/exec`.
+3. Tempel URL itu ke `appsScriptUrl` di `data/config.js`. Sejak saat ini tombol **Kirim data** di formulir sudah aktif.
+
+**b. Login Google untuk pengurus**
+
+4. Buka [console.cloud.google.com](https://console.cloud.google.com) dengan akun yang sama → buat project baru (mis. `kuramae-indonesia`).
+5. **APIs & Services → OAuth consent screen**: User type *External*; isi nama aplikasi ("Kuramae-Indonesia"), email dukungan, dan email developer. Scope tidak perlu ditambah. Setelah selesai, klik **Publish app** (status *In production*). Karena hanya memakai data dasar (email & nama), aplikasi tidak perlu verifikasi Google. Alternatifnya, biarkan status *Testing* dan tambahkan email setiap pengurus sebagai *Test users*.
+6. **APIs & Services → Credentials → Create credentials → OAuth client ID** → Application type *Web application*. Di **Authorized JavaScript origins** tambahkan `https://<username>.github.io` (tanpa garis miring dan tanpa nama repositori). Untuk uji di komputer sendiri, tambahkan juga `http://localhost:8000`. Klik Create → salin **Client ID** (berakhiran `.apps.googleusercontent.com`).
+7. Tempel Client ID ke `googleClientId` di `data/config.js`.
+8. Kembali ke Apps Script → **Project Settings (ikon roda gigi) → Script properties → Add script property**:
+   - `GOOGLE_CLIENT_ID` = Client ID yang sama
+   - `ADMIN_EMAILS` = email Google para pengurus, dipisah koma, mis. `ketua@gmail.com, sekjen@gmail.com, bendahara@gmail.com`
+
+**c. Pemakaian sehari-hari**
+
+- Pengurus membuka `https://<username>.github.io/<repo>/admin.html` (tautan "Masuk pengurus" ada di footer) → **Sign in with Google**.
+- Tab **Menunggu** berisi kiriman baru, lengkap dengan pratinjau kartu, email kontak, dan daftar kolom yang berubah bila kiriman itu memperbarui entri lama.
+- **Setujui & tampilkan** → langsung muncul di direktori. **Tolak** → tidak tampil. Pengurus juga bisa mengoreksi teks (nama, gelar, tempat kerja, kota) sebelum menyetujui, menarik data yang sudah tampil, atau mengembalikannya ke antrean. Setiap keputusan mencatat email pengurus, waktu, dan catatan di sheet.
+- Menambah atau mengganti pengurus cukup dengan mengubah `ADMIN_EMAILS`; tidak perlu deploy ulang.
+- Status tetap bisa diubah langsung di sheet (`pending`, `approved`, `rejected`).
+
+**Catatan teknis & keamanan**
+
+- Setiap kali isi `apps-script.gs` diubah: **Deploy → Manage deployments → Edit (ikon pensil) → Version: New version → Deploy**. URL `/exec` tetap sama.
+- Token login Google diverifikasi di Apps Script (penerbit, Client ID, masa berlaku, email terverifikasi) lalu dicocokkan dengan `ADMIN_EMAILS`. Situs tidak menyimpan kata sandi; token hanya ada di memori halaman dan berlaku sekitar 1 jam.
+- Email kontak alumni hanya dikirim ke pengurus yang lolos verifikasi dan tidak pernah tampil di situs publik.
+- Data yang disetujui lewat panel dibaca dari Google Sheet setiap kali halaman alumni dibuka. Entri dari sheet menimpa entri `data/alumni.js` yang ber-ID sama. Entri awal di `data/alumni.js` sendiri hanya bisa dihapus dengan mengedit file tersebut.
 
 ### Menambah atau mengubah data secara manual
 
@@ -112,14 +137,13 @@ Kolom utama (lihat komentar di atas `data/alumni.js`):
 
 Jika `start` kosong, mesin waktu memperkirakan tahun masuk dari tahun lulus. Perkiraan ini ditandai `~`.
 
-## 4. Memperbarui kegiatan, pengurus, dan kas
+## 4. Memperbarui kegiatan dan pengurus
 
 - **Kegiatan / jadwal** — tambahkan objek di `data/events.js`.
   - `docs: true` membuat kegiatan tampil di halaman Kegiatan.
   - `tentative: true` menandainya "Tentatif"; tanggal boleh `"2027"` atau `"2027-03"`.
   - Foto: simpan sebagai `assets/img/gallery/<folder>/01.jpg, 02.jpg, …` beserta versi kecil di `thumb/` (lebar ±480 px), lalu isi `gallery: { dir, count }`. Gunakan foto berukuran ±1600 px agar situs tetap ringan.
 - **Pengurus** — `data/people.js`. Isi `alumni: "<id>"` agar nama tertaut ke profil di database.
-- **Kas** — tambahkan satu baris per transaksi di `data/kas.js` (`type: "in"` atau `"out"`, `amount` dalam rupiah). Saldo dan grafik dihitung otomatis. Isi `proof` dengan tautan bukti bila ada. Jangan mengunggah dokumen internal yang memuat data pribadi.
 
 ## 5. Teks & terjemahan
 

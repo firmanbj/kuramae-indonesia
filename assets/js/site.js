@@ -111,7 +111,7 @@
     return '<span class="' + cls + '" aria-hidden="true">' + KI.esc(KI.initials(person.name)) + "</span>";
   };
 
-  /* Tautan: halaman internal (mis. "kas.html#x") atau URL http(s) eksternal. */
+  /* Tautan: halaman internal (mis. "pengurus.html#x") atau URL http(s) eksternal. */
   KI.href = function (u) {
     if (!u) return "";
     if (/^[a-z0-9_-]+\.html(#[\w-]*)?$/i.test(String(u))) return String(u);
@@ -148,7 +148,7 @@
   /* ---------- header & footer ---------- */
   var NAV = [
     ["tentang.html", "about"], ["sejarah.html", "history"], ["pengurus.html", "board"], ["kegiatan.html", "activities"],
-    ["jadwal.html", "schedule"], ["alumni.html", "alumni"], ["kas.html", "kas"]
+    ["jadwal.html", "schedule"], ["alumni.html", "alumni"]
   ];
   function currentPage() { return document.body.getAttribute("data-page") || ""; }
 
@@ -207,6 +207,7 @@
     var contact = '<p>' + KI.esc(KI.t("footer.contactText")) + "</p><ul>" +
       (email ? '<li><a href="mailto:' + KI.esc(email) + '">' + KI.esc(email) + "</a></li>" : "") +
       '<li><a href="daftar.html">' + KI.esc(KI.t("footer.contactForm")) + "</a></li>" +
+      (KI.cfg("appsScriptUrl", "") ? '<li><a href="admin.html">' + KI.esc(KI.t("footer.admin")) + "</a></li>" : "") +
       (KI.cfg("instagram", "") ? '<li><a class="ext" href="' + KI.esc(KI.safeUrl(KI.cfg("instagram"))) + '" target="_blank" rel="noopener">Instagram</a></li>' : "") +
       (KI.cfg("github.owner", "") ? '<li><a class="ext" href="https://github.com/' + KI.esc(KI.cfg("github.owner")) + "/" + KI.esc(KI.cfg("github.repo", "")) + '" target="_blank" rel="noopener">GitHub</a></li>' : "") +
       "</ul>";

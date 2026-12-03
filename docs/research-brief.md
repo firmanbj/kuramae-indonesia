@@ -44,7 +44,7 @@
   - Kuliah umum Prof. Toru Obara pada 27 November 2026.
   - General Assembly 28 November 2026 di ITB.
 - **GA 2026.**
-  - Pengurus 2026–2028: Ketua Umum Prof. Sidik Permana, Sekjen Dr. Radon Dhelika, Bendahara I drg. Dr. Citra, Bendahara II Dr. Firman Bagja Juangsa. Ketua Dewan Pembina: Prof. Panut Mulyono.
+  - Pengurus 2026–2028: Ketua Umum Prof. Sidik Permana, Sekjen Dr. Radon Dhelika, Bendahara I drg. Citra Kusumasari, Sp.KG., Subsp. KR(K), Ph.D., Bendahara II Dr. Firman Bagja Juangsa. Ketua Dewan Pembina: Prof. Panut Mulyono.
   - Amanah: menjadi organisasi payung, mengangkat koordinator per institusi, dan mengembangkan kas.
   - Penggalangan dana sukarela sebesar Rp6.697.000 menjadi modal awal kas.
 - **Kas.** Selama 2024–2026 tidak ada kas maupun iuran; kegiatan dibiayai swadaya.
@@ -54,9 +54,24 @@
   - Kampus Suzukakedai berganti nama menjadi Kampus Yokohama sejak 1 April 2026.
   - Indonesia adalah asal mahasiswa internasional terbesar kedua (2025).
 
+## Sumber foto profil (`assets/img/people/`)
+
+Foto hanya diambil dari publikasi resmi organisasi atau halaman profil resmi institusi, dicocokkan dengan nama dan afiliasi di halaman itu, lalu dipotong persegi (maks. 320 px). Semua masih berstatus data awal: ganti atau hapus bila pemiliknya meminta.
+
+| Berkas | Sumber |
+|---|---|
+| panut-mulyono, farid-triawan, fauzan-adziman, toru-obara | Poster resmi GA Kuramae-Indonesia 2026 |
+| sidik-permana | [Profil staf ITB](https://itb.ac.id/staf/profil/sidik-permana) |
+| firman-bagja-juangsa | [Profil staf ITB](https://itb.ac.id/staf/profil/firman-bagja-juangsa) |
+| radon-dhelika | [UI Scholar](https://scholar.ui.ac.id/en/persons/radon-dhelika/) |
+| nurtami-soedarsono | [UI Scholar](https://scholar.ui.ac.id/en/persons/nurtami/) |
+| sri-angky-soekanto | [UI Scholar](https://scholar.ui.ac.id/en/persons/sri-angky-soekanto/) |
+| citra-kusumasari | [UI Scholar](https://scholar.ui.ac.id/en/persons/citra-kusumasari/) |
+| pribadi-mumpuni-adhi | Belum ada: foto di situs profilnya tidak dapat diakses publik; tampil sebagai inisial |
+
 ## Keterbatasan & celah
 
-- Tahun studi sebagian alumni data awal belum ditemukan, yaitu Fauzan Adziman, Firman Bagja Juangsa, dan Sri Angky Soekanto. Afiliasi TMDU drg. Dr. Citra serta jenjang Prof. Topan Setiadipura juga belum terverifikasi, sehingga tidak dicantumkan.
+- Tahun studi sebagian alumni data awal belum ditemukan, yaitu Fauzan Adziman, Firman Bagja Juangsa, dan Sri Angky Soekanto. Jenjang dan tahun studi Citra Kusumasari di TMDU (klaster TMDU berdasarkan poster GA 2026) serta jenjang Prof. Topan Setiadipura juga belum terverifikasi, sehingga tidak dicantumkan.
 - Domain `kuramae.or.id` yang disebut di notulen 20 September 2024 tidak aktif saat diperiksa.
 - Belum ada entri alumni ekspatriat Jepang. Data ini sengaja tidak dibuat tanpa tautan publik atau persetujuan pemiliknya.
 - Agenda 2027 di situs adalah **usulan tentatif** berdasarkan amanah GA, bukan jadwal yang sudah diputuskan.

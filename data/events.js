@@ -176,7 +176,7 @@ KI.events = [
     ],
     gallery: { dir: "assets/img/gallery/2026-11-28-general-assembly", count: 20 },
     poster: "assets/img/posters/ga-2026.jpg",
-    links: [{ label: { id: "Lihat susunan pengurus 2026–2028", en: "See the 2026–2028 board", ja: "2026–2028年度役員" }, url: "pengurus.html" }, { label: { id: "Lihat kas organisasi", en: "See the treasury", ja: "会計を見る" }, url: "kas.html" }]
+    links: [{ label: { id: "Lihat susunan pengurus 2026–2028", en: "See the 2026–2028 board", ja: "2026–2028年度役員" }, url: "pengurus.html" }]
   },
 
   /* ---- Usulan agenda 2027 (tentatif, berdasarkan amanah GA 2026) ---- */
