@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id" data-lang="id" data-title-id="Kas Kuramae-Indonesia" data-title-en="Treasury" data-title-ja="会計">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kas Kuramae-Indonesia</title>
+<meta name="description" content="Kas sukarela Kuramae-Indonesia untuk kegiatan luring: saldo, pemasukan, pengeluaran, dan buku kas yang terbuka.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta name="theme-color" content="#1c3177">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('ki-lang'),n=(navigator.language||'').slice(0,2).toLowerCase(),l=q||s||(n==='ja'?'ja':'id');if(!/^(id|en|ja)$/.test(l))l='id';if(q)localStorage.setItem('ki-lang',l);var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l;}catch(e){}})();</script>
+</head>
+<body data-page="kas">
+<div id="site-header"></div>
+<main id="main">
+  <header class="page-head"><img class="page-head__img" src="assets/img/gallery/2026-11-28-general-assembly/09.jpg" alt="">
+    <div class="container page-head__inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html"><span class="lx" lang="id">Beranda</span><span class="lx" lang="en">Home</span><span class="lx" lang="ja">ホーム</span></a> / <span class="lx" lang="id">Kas</span><span class="lx" lang="en">Treasury</span><span class="lx" lang="ja">会計</span></nav>
+      <h1><span class="lx" lang="id">Kas Kuramae-Indonesia</span><span class="lx" lang="en">Kuramae-Indonesia treasury</span><span class="lx" lang="ja">インドネシア蔵前会 会計</span></h1>
+      <p><span class="lx" lang="id">Kas sukarela untuk membiayai kegiatan luring. Setiap rupiah yang masuk dan keluar dicatat terbuka di halaman ini.</span><span class="lx" lang="en">A voluntary fund for in-person events. Every rupiah in and out is recorded openly on this page.</span><span class="lx" lang="ja">対面行事のための任意の基金です。収入と支出はすべてこのページで公開しています。</span></p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="kas-hero">
+        <div class="kas-hero__main" id="kas-main"></div>
+        <div class="stats" id="kas-kpi" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+      </div>
+      <div class="grid-2 mt-2" id="kas-charts"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="buku-kas">
+    <div class="container">
+      <div class="heading"><h2><span class="lx" lang="id">Buku kas</span><span class="lx" lang="en">Ledger</span><span class="lx" lang="ja">出納記録</span></h2>
+        <p><span class="lx" lang="id">Dicatat oleh Bendahara. Saldo dihitung otomatis setelah setiap transaksi.</span><span class="lx" lang="en">Kept by the Treasurers. The balance is calculated automatically after each transaction.</span><span class="lx" lang="ja">会計担当が記録し、残高は取引ごとに自動計算されます。</span></p></div>
+      <div id="kas-table"></div>
+    </div>
+  </section>
+
+  <section class="section section--beige">
+    <div class="container">
+      <div class="heading"><h2><span class="lx" lang="id">Prinsip kas</span><span class="lx" lang="en">How the fund works</span><span class="lx" lang="ja">基金の運営方針</span></h2></div>
+      <div class="grid-4">
+        <div class="card card--feature"><div class="card__body"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9-9.2C1.6 8.4 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.4 3.4 4 6.8-2 4.8-9 9.2-9 9.2Z"/></svg></div>
+          <h3 class="card__title"><span class="lx" lang="id">Sukarela</span><span class="lx" lang="en">Voluntary</span><span class="lx" lang="ja">任意</span></h3>
+          <p class="card__text"><span class="lx" lang="id">Tidak ada iuran wajib. Berapa pun kontribusi Anda sangat berarti.</span><span class="lx" lang="en">There are no mandatory dues. Every contribution, of any size, matters.</span><span class="lx" lang="ja">会費の義務はありません。金額にかかわらず、すべてのご寄付に感謝します。</span></p></div></div>
+        <div class="card card--feature"><div class="card__body"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg></div>
+          <h3 class="card__title"><span class="lx" lang="id">Untuk acara luring</span><span class="lx" lang="en">For in-person events</span><span class="lx" lang="ja">対面行事のために</span></h3>
+          <p class="card__text"><span class="lx" lang="id">Konsumsi, sewa tempat, dan logistik gathering, kuliah umum, serta General Assembly.</span><span class="lx" lang="en">Catering, venues and logistics for gatherings, public lectures and the General Assembly.</span><span class="lx" lang="ja">交流会・講演会・総会の飲食、会場、運営費に充てます。</span></p></div></div>
+        <div class="card card--feature"><div class="card__body"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3 class="card__title"><span class="lx" lang="id">Terbuka</span><span class="lx" lang="en">Transparent</span><span class="lx" lang="ja">透明性</span></h3>
+          <p class="card__text"><span class="lx" lang="id">Setiap transaksi tercatat di buku kas publik ini, lengkap dengan acuan dokumennya.</span><span class="lx" lang="en">Every transaction appears in this public ledger with a reference document.</span><span class="lx" lang="ja">すべての取引を、根拠資料とともにこの公開出納記録に掲載します。</span></p></div></div>
+        <div class="card card--feature"><div class="card__body"><div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <h3 class="card__title"><span class="lx" lang="id">Akuntabel</span><span class="lx" lang="en">Accountable</span><span class="lx" lang="ja">説明責任</span></h3>
+          <p class="card__text"><span class="lx" lang="id">Dilaporkan dan dipertanggungjawabkan dalam General Assembly.</span><span class="lx" lang="en">Reported to and approved by the General Assembly.</span><span class="lx" lang="ja">総会で報告し、承認を受けます。</span></p></div></div>
+      </div>
+      <div class="callout callout--beige mt-2">
+        <p class="lx" lang="id"><strong>Latar belakang.</strong> Pada periode 2024–2026 Kuramae-Indonesia tidak memiliki kas maupun iuran anggota; seluruh kegiatan dibiayai swadaya panitia dan patungan pengurus. General Assembly 28 November 2026 mengamanatkan pengembangan kas yang berkelanjutan, dan penggalangan dana sukarela hari itu menjadi modal awal kas.</p>
+        <p class="lx" lang="en"><strong>Background.</strong> During 2024–2026 Kuramae-Indonesia had neither a fund nor membership dues; all activities were paid for by the organising committees and board members. The General Assembly of 28 November 2026 mandated a sustainable fund, and voluntary contributions collected that day became its starting capital.</p>
+        <p class="lx" lang="ja"><strong>経緯：</strong>2024–2026年度は基金も会費もなく、すべての行事は実行委員と役員の自己負担で運営しました。2026年11月28日の総会で持続的な基金づくりが決議され、当日の寄付が基金の原資となりました。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontribusi">
+    <div class="container grid-2">
+      <div>
+        <div class="heading"><h2><span class="lx" lang="id">Cara berkontribusi</span><span class="lx" lang="en">How to contribute</span><span class="lx" lang="ja">寄付の方法</span></h2></div>
+        <div id="kas-bank"></div>
+      </div>
+      <div>
+        <div class="callout callout--warn" style="margin-top:8px">
+          <h3 style="font-size:1rem"><span class="lx" lang="id">Waspada penipuan</span><span class="lx" lang="en">Beware of scams</span><span class="lx" lang="ja">詐欺にご注意ください</span></h3>
+          <p class="small"><span class="lx" lang="id">Pengurus tidak pernah meminta transfer ke rekening pribadi melalui pesan berantai. Rekening resmi hanya yang tercantum di halaman ini dan diumumkan di kanal resmi. Bila ragu, konfirmasi langsung ke Bendahara.</span><span class="lx" lang="en">The board never asks for transfers to personal accounts through forwarded messages. The only official account is the one listed on this page and announced through official channels. If in doubt, confirm with the Treasurers directly.</span><span class="lx" lang="ja">役員会がチェーンメッセージで個人口座への送金を依頼することはありません。公式口座は本ページに掲載し、公式チャネルで告知したもののみです。不明な点は会計担当に直接ご確認ください。</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="data/config.js"></script>
+<script src="data/kas.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/kas.js"></script>
+</body>
+</html>

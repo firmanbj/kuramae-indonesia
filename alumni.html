@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id" data-lang="id" data-title-id="Database Alumni" data-title-en="Alumni Directory" data-title-ja="同窓生名簿">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Alumni | Kuramae-Indonesia</title>
+<meta name="description" content="Database sederhana alumni Tokyo Tech, TMDU, dan Science Tokyo di Indonesia: nama, masa di kampus, dan tautan profil. Temukan senior, rekan seangkatan, dan junior Anda.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta name="theme-color" content="#1c3177">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('ki-lang'),n=(navigator.language||'').slice(0,2).toLowerCase(),l=q||s||(n==='ja'?'ja':'id');if(!/^(id|en|ja)$/.test(l))l='id';if(q)localStorage.setItem('ki-lang',l);var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l;}catch(e){}})();</script>
+</head>
+<body data-page="alumni">
+<div id="site-header"></div>
+<main id="main">
+  <header class="page-head"><img class="page-head__img" src="assets/img/gallery/2025-07-12-gathering/01.jpg" alt="">
+    <div class="container page-head__inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html"><span class="lx" lang="id">Beranda</span><span class="lx" lang="en">Home</span><span class="lx" lang="ja">ホーム</span></a> / <span class="lx" lang="id">Database Alumni</span><span class="lx" lang="en">Alumni Directory</span><span class="lx" lang="ja">同窓生名簿</span></nav>
+      <h1><span class="lx" lang="id">Database alumni</span><span class="lx" lang="en">Alumni directory</span><span class="lx" lang="ja">同窓生名簿</span></h1>
+      <p><span class="lx" lang="id">Sederhana dan ringan: nama, masa di kampus, dan tautan profil. Afiliasi terkini cukup dilihat di LinkedIn atau profil tempat kerja masing-masing — temukan senior, rekan semasa, dan junior Anda.</span><span class="lx" lang="en">Simple and light: names, years on campus and profile links. Current affiliations live on each person's LinkedIn or workplace profile — find your seniors, contemporaries and juniors.</span><span class="lx" lang="ja">氏名・在学期間・プロフィールへのリンクだけのシンプルな名簿です。現在の所属は各自のLinkedInや勤務先のプロフィールでご覧ください。先輩・同期・後輩を探してみましょう。</span></p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:40px;padding-bottom:40px">
+    <div class="container">
+      <div class="stats" id="al-stats"></div>
+      <p class="small muted" id="al-extra" style="margin-top:10px" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;padding-bottom:40px" id="mesin-waktu">
+    <div class="container">
+      <div class="timemachine" id="timemachine"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:8px" id="direktori">
+    <div class="container">
+      <div class="heading-row">
+        <div class="heading"><h2><span class="lx" lang="id">Direktori</span><span class="lx" lang="en">Directory</span><span class="lx" lang="ja">名簿</span></h2></div>
+        <a class="btn" href="daftar.html"><span class="lx" lang="id">+ Tambahkan data Anda</span><span class="lx" lang="en">+ Add your profile</span><span class="lx" lang="ja">＋ 名簿に登録</span></a>
+      </div>
+      <div class="toolbar" style="padding-top:0">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input class="input" type="search" id="q" autocomplete="off">
+        </div>
+        <div class="toolbar__group"><label class="visually-hidden" for="f-level" data-t="al.level"></label><select class="select" id="f-level" style="width:auto"></select></div>
+        <div class="toolbar__group"><label class="visually-hidden" for="f-sector" data-t="al.sector"></label><select class="select" id="f-sector" style="width:auto"></select></div>
+        <div class="toolbar__group"><label class="visually-hidden" for="f-sort" data-t="al.sort"></label><select class="select" id="f-sort" style="width:auto"></select></div>
+      </div>
+      <div class="toolbar" style="padding-top:0">
+        <div class="toolbar__group"><span class="toolbar__label" data-t="al.cluster"></span><div class="chips" id="f-cluster"></div></div>
+        <div class="toolbar__group" style="margin-left:auto"><span class="toolbar__label" data-t="al.view"></span><div class="seg" id="f-view"></div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+        <p class="small muted mb-0" id="al-count" aria-live="polite"></p>
+        <button type="button" class="btn btn--sm btn--ghost" id="al-reset"></button>
+      </div>
+      <div id="al-results"></div>
+    </div>
+  </section>
+
+  <section class="section section--beige">
+    <div class="container grid-3">
+      <div>
+        <h3><span class="lx" lang="id">Data awal</span><span class="lx" lang="en">Seed entries</span><span class="lx" lang="ja">初期データ</span></h3>
+        <p class="small"><span class="lx" lang="id">Entri bertanda "data awal" disusun pengurus dari sumber publik (profil kampus, berita) sebagai contoh. Pemilik data dapat mengonfirmasi, memperbaiki, atau meminta penghapusan kapan saja.</span><span class="lx" lang="en">Entries marked "seed" were compiled by the board from public sources (university profiles, news) as examples. Owners can confirm, correct or ask for removal at any time.</span><span class="lx" lang="ja">「初期データ」の表示がある項目は、役員会が公開情報（大学のプロフィール、報道）から例として作成したものです。ご本人はいつでも確認・訂正・削除を依頼できます。</span></p>
+      </div>
+      <div>
+        <h3><span class="lx" lang="id">Privasi</span><span class="lx" lang="en">Privacy</span><span class="lx" lang="ja">プライバシー</span></h3>
+        <p class="small"><span class="lx" lang="id">Kami tidak menampilkan email, nomor telepon, atau alamat. Hanya tautan profil yang Anda pilih sendiri. Semua kiriman diverifikasi pengurus sebelum tampil.</span><span class="lx" lang="en">We never show email, phone numbers or addresses — only the profile links you choose. Every submission is checked by the board before it appears.</span><span class="lx" lang="ja">メール・電話番号・住所は掲載しません。掲載するのはご本人が選んだプロフィールのリンクのみで、すべて役員会が確認してから公開します。</span></p>
+      </div>
+      <div>
+        <h3><span class="lx" lang="id">Belum terdaftar?</span><span class="lx" lang="en">Not listed yet?</span><span class="lx" lang="ja">まだ登録していない方へ</span></h3>
+        <p class="small"><span class="lx" lang="id">Isi formulir singkat — cukup 2 menit. Ajak juga senior, rekan, dan junior Anda.</span><span class="lx" lang="en">Fill in a short form — it takes two minutes. Invite your seniors, peers and juniors too.</span><span class="lx" lang="ja">2分で終わる簡単なフォームです。先輩・同期・後輩にもぜひお声がけください。</span></p>
+        <a class="link-arrow" href="daftar.html"><span class="lx" lang="id">Daftarkan data →</span><span class="lx" lang="en">Add your profile →</span><span class="lx" lang="ja">登録する →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="modal" id="al-modal" aria-labelledby="al-modal-title"></dialog>
+</main>
+<div id="site-footer"></div>
+<script src="data/config.js"></script>
+<script src="data/alumni.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/alumni.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id" data-lang="id" data-title-id="Jadwal Kegiatan" data-title-en="Schedule" data-title-ja="行事予定">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadwal Kegiatan | Kuramae-Indonesia</title>
+<meta name="description" content="Jadwal kegiatan Kuramae-Indonesia yang telah berlangsung dan yang akan datang, lengkap dengan tampilan kalender dan unduhan .ics.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta name="theme-color" content="#1c3177">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('ki-lang'),n=(navigator.language||'').slice(0,2).toLowerCase(),l=q||s||(n==='ja'?'ja':'id');if(!/^(id|en|ja)$/.test(l))l='id';if(q)localStorage.setItem('ki-lang',l);var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l;}catch(e){}})();</script>
+</head>
+<body data-page="schedule">
+<div id="site-header"></div>
+<main id="main">
+  <header class="page-head"><img class="page-head__img" src="assets/img/gallery/2024-08-14-launching/05.jpg" alt="">
+    <div class="container page-head__inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html"><span class="lx" lang="id">Beranda</span><span class="lx" lang="en">Home</span><span class="lx" lang="ja">ホーム</span></a> / <span class="lx" lang="id">Jadwal</span><span class="lx" lang="en">Schedule</span><span class="lx" lang="ja">行事予定</span></nav>
+      <h1><span class="lx" lang="id">Jadwal kegiatan</span><span class="lx" lang="en">Schedule</span><span class="lx" lang="ja">行事予定</span></h1>
+      <p><span class="lx" lang="id">Semua kegiatan Kuramae-Indonesia — yang telah berlangsung dan yang akan datang. Tambahkan agenda ke kalender Anda dengan satu klik.</span><span class="lx" lang="en">Every Kuramae-Indonesia event — past and upcoming. Add events to your calendar in one click.</span><span class="lx" lang="ja">インドネシア蔵前会のこれまでの行事とこれからの予定。ワンクリックでカレンダーに追加できます。</span></p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div id="next-up"></div>
+      <div class="toolbar" role="region" aria-label="Filter">
+        <div class="toolbar__group"><span class="toolbar__label" data-t="ev.show"></span><div class="seg" id="f-when"></div></div>
+        <div class="toolbar__group"><label class="toolbar__label" for="f-type" data-t="ev.type"></label><select class="select" id="f-type" style="width:auto;min-width:180px"></select></div>
+        <div class="toolbar__group" style="margin-left:auto"><div class="seg" id="f-view"></div>
+          <button type="button" class="btn btn--sm btn--outline" id="ics-all"></button></div>
+      </div>
+      <p class="small muted" id="ev-count" aria-live="polite"></p>
+      <div id="ev-list"></div>
+      <div id="ev-cal" hidden></div>
+    </div>
+  </section>
+
+  <section class="section section--beige section--tight">
+    <div class="container grid-2" style="align-items:center">
+      <div>
+        <h2 style="font-size:1.35rem"><span class="lx" lang="id">Punya ide kegiatan?</span><span class="lx" lang="en">Have an idea for an event?</span><span class="lx" lang="ja">行事のアイデアはありますか？</span></h2>
+        <p class="mb-0"><span class="lx" lang="id">Usulan topik ZOnA, gathering di kota Anda, atau kunjungan dosen Science Tokyo dapat disampaikan kepada pengurus. Agenda tentatif akan dikonfirmasi setelah rapat kerja pengurus 2026–2028.</span><span class="lx" lang="en">Suggestions for ZOnA topics, a gathering in your city or a visit by Science Tokyo faculty are welcome — send them to the board. Tentative items will be confirmed after the 2026–2028 board's planning meeting.</span><span class="lx" lang="ja">ZOnAのテーマ、各都市での交流会、科学大教員の訪問などのご提案を役員会までお寄せください。未定の行事は2026–2028年度役員会の事業計画会議後に確定します。</span></p>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end"><a class="btn" href="kegiatan.html"><span class="lx" lang="id">Dokumentasi kegiatan</span><span class="lx" lang="en">Activity records</span><span class="lx" lang="ja">活動記録</span></a><a class="btn btn--outline" href="pengurus.html"><span class="lx" lang="id">Hubungi pengurus</span><span class="lx" lang="en">Contact the board</span><span class="lx" lang="ja">役員会へ</span></a></div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="data/config.js"></script>
+<script src="data/events.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/jadwal.js"></script>
+</body>
+</html>

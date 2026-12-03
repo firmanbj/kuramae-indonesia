@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id" data-lang="id" data-title-id="Daftarkan Data Alumni" data-title-en="Add Your Profile" data-title-ja="名簿登録">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftarkan Data Alumni | Kuramae-Indonesia</title>
+<meta name="description" content="Formulir singkat untuk menambahkan atau memperbarui data Anda di database alumni Kuramae-Indonesia.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<meta name="theme-color" content="#1c3177">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('ki-lang'),n=(navigator.language||'').slice(0,2).toLowerCase(),l=q||s||(n==='ja'?'ja':'id');if(!/^(id|en|ja)$/.test(l))l='id';if(q)localStorage.setItem('ki-lang',l);var h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l;}catch(e){}})();</script>
+</head>
+<body data-page="join">
+<div id="site-header"></div>
+<main id="main">
+  <header class="page-head"><img class="page-head__img" src="assets/img/gallery/2024-08-14-launching/03.jpg" alt="">
+    <div class="container page-head__inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html"><span class="lx" lang="id">Beranda</span><span class="lx" lang="en">Home</span><span class="lx" lang="ja">ホーム</span></a> / <a href="alumni.html"><span class="lx" lang="id">Database Alumni</span><span class="lx" lang="en">Alumni Directory</span><span class="lx" lang="ja">同窓生名簿</span></a> / <span class="lx" lang="id">Daftarkan data</span><span class="lx" lang="en">Add your profile</span><span class="lx" lang="ja">名簿登録</span></nav>
+      <h1><span class="lx" lang="id">Daftarkan data Anda</span><span class="lx" lang="en">Add your profile</span><span class="lx" lang="ja">名簿に登録する</span></h1>
+      <p><span class="lx" lang="id">Cukup nama, institusi, masa di kampus, dan minimal satu tautan profil. Sekitar dua menit.</span><span class="lx" lang="en">Just your name, institution, years on campus and at least one profile link. About two minutes.</span><span class="lx" lang="ja">氏名、出身校、在学期間、プロフィールのリンク（1つ以上）だけ。約2分で完了します。</span></p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:40px">
+    <div class="container form-layout">
+      <form id="al-form" novalidate>
+        <div id="edit-msg"></div>
+
+        <fieldset>
+          <legend><span class="lx" lang="id">1 · Identitas</span><span class="lx" lang="en">1 · Who you are</span><span class="lx" lang="ja">1 · 基本情報</span></legend>
+          <div class="field"><label for="name"><span class="lx" lang="id">Nama lengkap</span><span class="lx" lang="en">Full name</span><span class="lx" lang="ja">氏名（ローマ字）</span> <span class="req">*</span></label>
+            <input class="input" id="name" name="name" maxlength="120" autocomplete="name" required>
+            <div class="hint"><span class="lx" lang="id">Tanpa gelar, mis. "Siti Rahmawati".</span><span class="lx" lang="en">Without titles, e.g. "Siti Rahmawati".</span><span class="lx" lang="ja">敬称・学位を除く（例：Siti Rahmawati）。</span></div></div>
+          <div class="row-2">
+            <div class="field"><label for="title"><span class="lx" lang="id">Nama lengkap dengan gelar (opsional)</span><span class="lx" lang="en">Full name with titles (optional)</span><span class="lx" lang="ja">学位・称号付きの氏名（任意）</span></label>
+              <input class="input" id="title" name="title" maxlength="160" placeholder="Dr.Eng. Siti Rahmawati, S.T., M.T.">
+              <div class="hint"><span class="lx" lang="id">Hanya tampil di direktori alumni.</span><span class="lx" lang="en">Shown only in the alumni directory.</span><span class="lx" lang="ja">同窓生名簿にのみ表示されます。</span></div></div>
+            <div class="field"><label for="nameLocal"><span class="lx" lang="id">Nama dalam katakana (opsional)</span><span class="lx" lang="en">Name in katakana (optional)</span><span class="lx" lang="ja">カタカナ・漢字表記（任意）</span></label>
+              <input class="input" id="nameLocal" name="nameLocal" maxlength="80" lang="ja" placeholder="シティ・ラフマワティ"></div>
+          </div>
+          <div class="field"><label for="photo"><span class="lx" lang="id">Tautan foto (opsional)</span><span class="lx" lang="en">Photo URL (optional)</span><span class="lx" lang="ja">写真のURL（任意）</span></label>
+            <input class="input" id="photo" name="photo" type="url" inputmode="url" placeholder="https://…">
+            <div class="hint"><span class="lx" lang="id">Mis. foto di profil kampus/kantor. Kosongkan untuk memakai inisial.</span><span class="lx" lang="en">E.g. the photo on your university or company profile. Leave blank to show initials.</span><span class="lx" lang="ja">大学・勤務先プロフィールの写真など。空欄の場合はイニシャルを表示します。</span></div></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="lx" lang="id">2 · Masa di kampus</span><span class="lx" lang="en">2 · Your time on campus</span><span class="lx" lang="ja">2 · 在学・在籍期間</span></legend>
+          <div class="field"><span class="label"><span class="lx" lang="id">Institusi</span><span class="lx" lang="en">Institution</span><span class="lx" lang="ja">出身校</span> <span class="req">*</span></span>
+            <div class="radio-cards" role="radiogroup">
+              <label class="radio-card"><input type="radio" name="inst" value="tokyotech" checked><span>Tokyo Tech<small>東京工業大学</small></span></label>
+              <label class="radio-card"><input type="radio" name="inst" value="tmdu"><span>TMDU<small>東京医科歯科大学</small></span></label>
+              <label class="radio-card"><input type="radio" name="inst" value="sciencetokyo"><span>Science Tokyo<small><span class="lx" lang="id">sejak Okt 2024</span><span class="lx" lang="en">since Oct 2024</span><span class="lx" lang="ja">2024年10月以降</span></small></span></label>
+            </div></div>
+          <div class="field"><label class="check"><input type="checkbox" id="expat" name="expat"><span><span class="lx" lang="id">Saya alumni asal Jepang (atau negara lain) yang berkarya di Indonesia</span><span class="lx" lang="en">I am a Japanese (or other non-Indonesian) alumnus working in Indonesia</span><span class="lx" lang="ja">インドネシアで働く日本人（または外国籍）の卒業生です</span></span></label></div>
+          <div class="row-2">
+            <div class="field"><label for="start"><span class="lx" lang="id">Tahun mulai di kampus</span><span class="lx" lang="en">Year you started</span><span class="lx" lang="ja">入学・着任年</span></label>
+              <input class="input" id="start" name="start" type="number" min="1881" max="2100" inputmode="numeric" placeholder="2010"></div>
+            <div class="field"><label for="end"><span class="lx" lang="id">Tahun selesai / lulus terakhir</span><span class="lx" lang="en">Year you finished</span><span class="lx" lang="ja">修了・離任年</span></label>
+              <input class="input" id="end" name="end" type="number" min="1881" max="2100" inputmode="numeric" placeholder="2015"></div>
+          </div>
+          <div class="field"><span class="label"><span class="lx" lang="id">Riwayat di kampus</span><span class="lx" lang="en">What you did there</span><span class="lx" lang="ja">在学・在籍の内容</span></span>
+            <div id="deg-rows"></div>
+            <button type="button" class="btn btn--sm btn--outline" id="add-deg"></button>
+            <div class="hint"><span class="lx" lang="id">Isi minimal satu tahun (mulai, selesai, atau tahun lulus) agar Anda muncul di "mesin waktu".</span><span class="lx" lang="en">Fill in at least one year (start, finish or graduation) so you appear in the time machine.</span><span class="lx" lang="ja">「タイムマシン」に表示されるよう、入学・修了・学位取得のいずれかの年を1つ以上入力してください。</span></div></div>
+          <div class="field"><label for="lab"><span class="lx" lang="id">Lab / pembimbing (opsional)</span><span class="lx" lang="en">Lab / supervisor (optional)</span><span class="lx" lang="ja">研究室・指導教員（任意）</span></label>
+            <input class="input" id="lab" name="lab" maxlength="120" placeholder="Okamoto Lab"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="lx" lang="id">3 · Tautan profil</span><span class="lx" lang="en">3 · Profile links</span><span class="lx" lang="ja">3 · プロフィールのリンク</span></legend>
+          <p class="small muted" style="margin-top:-4px"><span class="lx" lang="id">Minimal satu. Afiliasi terkini cukup diperbarui di profil-profil ini.</span><span class="lx" lang="en">At least one. Keep your current affiliation up to date on these profiles.</span><span class="lx" lang="ja">1つ以上入力してください。現在の所属はこれらのプロフィールで更新してください。</span></p>
+          <div class="row-2" id="link-fields"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="lx" lang="id">4 · Sedikit tentang Anda (opsional)</span><span class="lx" lang="en">4 · A little about you (optional)</span><span class="lx" lang="ja">4 · 自己紹介（任意）</span></legend>
+          <div class="row-2">
+            <div class="field"><label for="city"><span class="lx" lang="id">Kota domisili</span><span class="lx" lang="en">City</span><span class="lx" lang="ja">居住都市</span></label><input class="input" id="city" name="city" maxlength="60" placeholder="Bandung"></div>
+            <div class="field"><label for="sector"><span class="lx" lang="id">Sektor</span><span class="lx" lang="en">Sector</span><span class="lx" lang="ja">分野</span></label><select class="select" id="sector" name="sector"></select></div>
+          </div>
+          <div class="field"><label for="org"><span class="lx" lang="id">Instansi saat ini</span><span class="lx" lang="en">Current organisation</span><span class="lx" lang="ja">現在の所属</span></label><input class="input" id="org" name="org" maxlength="80">
+            <div class="hint"><span class="lx" lang="id">Untuk verifikasi dan pencarian; tidak ditampilkan di kartu.</span><span class="lx" lang="en">For verification and search; not shown on your card.</span><span class="lx" lang="ja">確認・検索用で、カードには表示されません。</span></div></div>
+          <div class="field"><label for="expertise"><span class="lx" lang="id">Bidang keahlian (pisahkan dengan koma)</span><span class="lx" lang="en">Expertise (comma-separated)</span><span class="lx" lang="ja">専門分野（カンマ区切り）</span></label><input class="input" id="expertise" name="expertise" maxlength="300" placeholder="Energy systems, Hydrogen"></div>
+          <div class="field"><label for="note"><span class="lx" lang="id">Catatan singkat</span><span class="lx" lang="en">Short note</span><span class="lx" lang="ja">ひとこと</span></label><textarea class="input" id="note" name="note" rows="3" maxlength="240"></textarea>
+            <div class="hint"><span id="note-count">0</span>/240</div></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="lx" lang="id">5 · Kontak verifikasi (tidak dipublikasikan)</span><span class="lx" lang="en">5 · Contact for verification (never published)</span><span class="lx" lang="ja">5 · 確認用連絡先（非公開）</span></legend>
+          <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="120">
+            <div class="hint"><span class="lx" lang="id">Hanya dipakai pengurus untuk konfirmasi. Tidak ikut terkirim bila memakai jalur GitHub.</span><span class="lx" lang="en">Used only by the board to confirm. Not included when you submit via GitHub.</span><span class="lx" lang="ja">役員会からの確認にのみ使用します。GitHub経由の送信には含まれません。</span></div></div>
+          <div class="visually-hidden" aria-hidden="true"><label for="website2">Website</label><input id="website2" name="website2" tabindex="-1" autocomplete="off"></div>
+          <div class="field"><label class="check"><input type="checkbox" id="consent" name="consent" required><span><span class="lx" lang="id">Saya menyetujui data di atas (kecuali email) ditampilkan publik di situs Kuramae-Indonesia, dan data ini milik saya sendiri atau dikirim atas persetujuan pemiliknya. <span class="req">*</span></span><span class="lx" lang="en">I agree that the information above (except email) may be shown publicly on the Kuramae-Indonesia site, and that it is my own or submitted with the owner's consent. <span class="req">*</span></span><span class="lx" lang="ja">上記の情報（メールを除く）がインドネシア蔵前会のサイトで公開されることに同意し、本人の情報であるか本人の同意を得て送信することを確認します。<span class="req">*</span></span></span></label></div>
+        </fieldset>
+
+        <div id="form-msg" aria-live="polite"></div>
+        <div class="btn-row" id="submit-row"></div>
+        <p class="small muted" id="github-note" hidden style="margin-top:10px"></p>
+      </form>
+
+      <aside class="form-aside">
+        <h2 style="font-size:1.1rem" data-t="f.preview"></h2>
+        <div id="preview"></div>
+        <div class="callout mt-2">
+          <h3 style="font-size:1rem"><span class="lx" lang="id">Bagaimana prosesnya?</span><span class="lx" lang="en">How it works</span><span class="lx" lang="ja">登録の流れ</span></h3>
+          <ol class="steps small">
+            <li><strong><span class="lx" lang="id">Isi & kirim</span><span class="lx" lang="en">Fill in & send</span><span class="lx" lang="ja">入力・送信</span></strong><span class="lx" lang="id">Lihat pratinjau kartu Anda sebelum mengirim.</span><span class="lx" lang="en">Check the card preview before sending.</span><span class="lx" lang="ja">送信前にカードのプレビューを確認できます。</span></li>
+            <li><strong><span class="lx" lang="id">Verifikasi pengurus</span><span class="lx" lang="en">Board check</span><span class="lx" lang="ja">役員会の確認</span></strong><span class="lx" lang="id">Pengurus memeriksa kiriman untuk mencegah data palsu.</span><span class="lx" lang="en">The board checks each submission to prevent fake entries.</span><span class="lx" lang="ja">なりすまし防止のため役員会が内容を確認します。</span></li>
+            <li><strong><span class="lx" lang="id">Tampil di database</span><span class="lx" lang="en">Published</span><span class="lx" lang="ja">名簿に掲載</span></strong><span class="lx" lang="id">Perbarui kapan saja lewat tombol "Perbarui data ini" di profil Anda.</span><span class="lx" lang="en">Update any time with the "Update this entry" button on your profile.</span><span class="lx" lang="ja">プロフィールの「この情報を更新」からいつでも更新できます。</span></li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="data/config.js"></script>
+<script src="data/alumni.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/daftar.js"></script>
+</body>
+</html>
