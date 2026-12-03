@@ -1,0 +1,30 @@
+name: "Data alumni / Alumni profile / 名簿登録"
+description: "Tambah atau perbarui data Anda di Database Alumni Kuramae-Indonesia"
+title: "[Alumni] "
+labels: ["alumni-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **ID** — Formulir ini biasanya terisi otomatis dari halaman *Daftarkan Data* di situs. Periksa isinya, centang persetujuan, lalu klik **Submit new issue**. Data tampil setelah pengurus memberi label `approved`.
+        **EN** — This form is normally pre-filled from the site's *Add your profile* page. Check it, tick the consent box and click **Submit new issue**. Your entry appears once the board adds the `approved` label.
+
+        ⚠️ Isu GitHub bersifat **publik**. Jangan cantumkan email, nomor telepon, atau alamat. / GitHub issues are **public** — do not include email, phone or address.
+  - type: textarea
+    id: payload
+    attributes:
+      label: "Data (JSON)"
+      description: "Terisi otomatis dari situs. Jika mengisi manual, ikuti format pada README. / Pre-filled by the site."
+      placeholder: |
+        ```json
+        { "name": "…", "inst": "tokyotech", "start": 2010, "end": 2015, "links": { "linkedin": "https://…" } }
+        ```
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: "Persetujuan / Consent"
+      options:
+        - label: "Saya menyetujui data ini ditampilkan publik di situs Kuramae-Indonesia, dan data ini milik saya sendiri atau dikirim atas persetujuan pemiliknya. / I agree this information may be shown publicly and that it is my own or submitted with the owner's consent."
+          required: true
