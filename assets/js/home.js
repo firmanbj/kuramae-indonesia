@@ -64,9 +64,9 @@
   }
 
   function renderStats(list) {
-    var c = { tokyotech: 0, tmdu: 0, expat: 0 };
+    var c = { tokyotech: 0, tmdu: 0, sciencetokyo: 0, expat: 0 };
     list.forEach(function (a) { if (a.expat) c.expat++; if (c[a.inst] != null) c[a.inst]++; });
-    var tiles = [[list.length, "al.stat.total"], [c.tokyotech, "al.stat.tokyotech"], [c.tmdu, "al.stat.tmdu"], [c.expat, "al.stat.expat"]];
+    var tiles = [[list.length, "al.stat.total"], [c.tokyotech, "al.stat.tokyotech"], [c.tmdu, "al.stat.tmdu"], [c.sciencetokyo, "al.stat.sciencetokyo"], [c.expat, "al.stat.expat"]];
     KI.$("#home-alumni-stats").innerHTML = tiles.map(function (t) {
       return '<div class="stat"><div class="stat__value">' + KI.fmtNum(t[0]) + '</div><div class="stat__label">' + KI.esc(KI.t(t[1])) + "</div></div>";
     }).join("");

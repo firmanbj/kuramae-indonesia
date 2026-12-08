@@ -133,14 +133,19 @@
   };
 
   /* ---------- bahasa ---------- */
+  /* Judul tab: "<judul halaman> | Kuramae-Indonesia"; judul yang sudah memuat nama situs dipakai apa adanya. */
+  function setTitle() {
+    var t = root.getAttribute("data-title-" + KI.lang);
+    if (t) document.title = t.indexOf("Kuramae-Indonesia") >= 0 ? t : t + " | Kuramae-Indonesia";
+  }
+
   KI.setLang = function (lang) {
     if (LANGS.indexOf(lang) < 0) return;
     KI.lang = lang;
     root.setAttribute("data-lang", lang);
     root.lang = lang;
     try { localStorage.setItem("ki-lang", lang); } catch (e) {}
-    var t = root.getAttribute("data-title-" + lang);
-    if (t) document.title = t + " | Kuramae-Indonesia";
+    setTitle();
     renderHeader(); renderFooter();
     document.dispatchEvent(new CustomEvent("ki:lang", { detail: lang }));
   };
@@ -207,7 +212,7 @@
     var contact = '<p>' + KI.esc(KI.t("footer.contactText")) + "</p><ul>" +
       (email ? '<li><a href="mailto:' + KI.esc(email) + '">' + KI.esc(email) + "</a></li>" : "") +
       '<li><a href="daftar.html">' + KI.esc(KI.t("footer.contactForm")) + "</a></li>" +
-      (KI.cfg("appsScriptUrl", "") ? '<li><a href="admin.html">' + KI.esc(KI.t("footer.admin")) + "</a></li>" : "") +
+      (KI.cfg("appsScriptUrl", "") && KI.cfg("googleClientId", "") ? '<li><a href="admin.html">' + KI.esc(KI.t("footer.admin")) + "</a></li>" : "") +
       (KI.cfg("instagram", "") ? '<li><a class="ext" href="' + KI.esc(KI.safeUrl(KI.cfg("instagram"))) + '" target="_blank" rel="noopener">Instagram</a></li>' : "") +
       (KI.cfg("github.owner", "") ? '<li><a class="ext" href="https://github.com/' + KI.esc(KI.cfg("github.owner")) + "/" + KI.esc(KI.cfg("github.repo", "")) + '" target="_blank" rel="noopener">GitHub</a></li>' : "") +
       "</ul>";
@@ -430,8 +435,7 @@
 
   /* ---------- init ---------- */
   function init() {
-    var t = root.getAttribute("data-title-" + KI.lang);
-    if (t) document.title = t + " | Kuramae-Indonesia";
+    setTitle();
     renderHeader(); renderFooter();
     document.dispatchEvent(new CustomEvent("ki:ready", { detail: KI.lang }));
   }

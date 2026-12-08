@@ -18,7 +18,7 @@ KI.config = {
   /* URL Web App Google Apps Script (lihat tools/apps-script.gs).
      Jika diisi: alumni dapat mengirim data tanpa akun GitHub, dan data yang
      sudah disetujui pengurus di Google Sheet ikut tampil di Database Alumni. */
-  appsScriptUrl: "",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbzJMbFtGNUIuz6obdXoznMoQuu6GgRzAMbxaYJPcXVqv9nNVlAkBv9m1aRMHPA3l1R7/exec",
 
   /* OAuth Client ID Google untuk login pengurus di admin.html (Sign in with Google).
      Isi juga nilai yang sama di Script properties Apps Script → GOOGLE_CLIENT_ID. */

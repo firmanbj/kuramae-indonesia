@@ -85,7 +85,8 @@ html[data-lang="ja"] .lx:not([lang="ja"]) { display: none !important; }
 .brand img { width: 52px; height: 52px; flex: none; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
 .brand__name { font-weight: 700; font-size: 1.15rem; color: var(--navy-900); letter-spacing: .01em; white-space: nowrap; }
-.brand__sub { font-size: .72rem; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand__sub { font-size: .7rem; line-height: 1.25; color: var(--ink-3); max-width: 260px; text-wrap: balance;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .gnav { margin-left: auto; }
 .gnav ul { list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; }
 .gnav a {

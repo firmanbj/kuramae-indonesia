@@ -35,13 +35,13 @@
 
   /* ---------- statistik ---------- */
   function renderStats() {
-    var c = { tokyotech: 0, tmdu: 0, expat: 0 }, ys = [];
+    var c = { tokyotech: 0, tmdu: 0, sciencetokyo: 0, expat: 0 }, ys = [];
     list.forEach(function (a) {
       if (a.expat) c.expat++; if (c[a.inst] != null) c[a.inst]++;
       var sp = KI.alumniSpan(a); if (sp.start) ys.push(sp.start); if (sp.end) ys.push(sp.end);
     });
     var span = ys.length ? Math.min.apply(null, ys) + "–" + Math.max.apply(null, ys) : "—";
-    var tiles = [[KI.fmtNum(list.length), "al.stat.total"], [KI.fmtNum(c.tokyotech), "al.stat.tokyotech"], [KI.fmtNum(c.tmdu), "al.stat.tmdu"], [KI.fmtNum(c.expat), "al.stat.expat"], [span, "al.stat.span"]];
+    var tiles = [[KI.fmtNum(list.length), "al.stat.total"], [KI.fmtNum(c.tokyotech), "al.stat.tokyotech"], [KI.fmtNum(c.tmdu), "al.stat.tmdu"], [KI.fmtNum(c.sciencetokyo), "al.stat.sciencetokyo"], [KI.fmtNum(c.expat), "al.stat.expat"], [span, "al.stat.span"]];
     KI.$("#al-stats").innerHTML = tiles.map(function (t) {
       return '<div class="stat"><div class="stat__value">' + KI.esc(t[0]) + '</div><div class="stat__label">' + KI.esc(KI.t(t[1])) + "</div></div>";
     }).join("");

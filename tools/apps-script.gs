@@ -1,22 +1,23 @@
 /**
  * Kuramae-Indonesia — backend formulir alumni & panel pengurus (Google Apps Script).
  *
- * Cara pakai (ringkas; langkah lengkap ada di README.md, bagian "Panel pengurus"):
+ * Cara pakai (langkah lengkap: README.md, "Jalur B"):
  *  1. Buat Google Sheet baru (pakai akun Google asosiasi) → Extensions → Apps Script →
  *     tempel seluruh isi file ini → Save.
- *  2. Project Settings → Script properties → tambahkan:
- *       ADMIN_EMAILS     = email Google para pengurus, dipisah koma
- *       GOOGLE_CLIENT_ID = OAuth Client ID (sama dengan data/config.js → googleClientId)
+ *  2. Pilih fungsi "setup" di toolbar → Run → izinkan akses. Sheet "Submissions" dibuat,
+ *     lengkap dengan dropdown status dan warna.
  *  3. Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone.
  *     Salin URL Web App (berakhiran /exec) ke data/config.js → appsScriptUrl.
  *     Setiap kali kode ini diubah: Deploy → Manage deployments → Edit → Version: New version.
  *
- * Alur data:
- *  - Formulir situs mengirim kiriman → baris baru di sheet "Submissions" berstatus "pending".
- *  - Pengurus masuk di admin.html (Sign in with Google). Token Google diverifikasi di sini
- *    dan emailnya harus tercantum di ADMIN_EMAILS. Pengurus menyetujui/menolak kiriman.
- *  - doGet() hanya mengembalikan kiriman berstatus "approved" (tanpa email) untuk direktori.
- *  - Status juga tetap bisa diubah langsung di sheet: pending | approved | rejected.
+ * Moderasi (cara utama, tanpa login khusus):
+ *  - Bagikan Sheet ke pengurus (Share → Editor). Kiriman baru masuk berstatus "pending".
+ *  - Ganti status lewat dropdown: approved = tampil di direktori, rejected = tidak tampil.
+ *  - Kolom nama, gelar, nama lokal, tempat kerja, kota, dan sektor boleh dikoreksi langsung;
+ *    koreksi itu yang tampil di situs. Kolom lain hanya untuk dibaca (sumbernya kolom "json").
+ *
+ * Opsional: panel admin.html dengan Sign in with Google. Hanya aktif bila Script properties
+ * GOOGLE_CLIENT_ID dan ADMIN_EMAILS diisi dan data/config.js → googleClientId diisi.
  *
  * Privasi: email kontak hanya dikirim ke pengurus yang lolos verifikasi, tidak pernah ke publik.
  */
@@ -25,17 +26,68 @@ var HEADERS = ["received", "status", "id", "name", "json", "email", "lang", "dec
 var COL = { received: 1, status: 2, id: 3, name: 4, json: 5, email: 6, lang: 7, by: 8, at: 9, note: 10 };
 var STATUSES = ["pending", "approved", "rejected"];
 
+/* Kolom bantu yang mudah dibaca (setelah kolom 10). "edit" = koreksi pengurus dipakai di situs. */
+var READ = [
+  { h: "gelar_lengkap", k: "title", edit: true },
+  { h: "nama_lokal", k: "nameLocal", edit: true },
+  { h: "institusi", k: "inst" },
+  { h: "tahun_masuk", k: "start" },
+  { h: "tahun_keluar", k: "end" },
+  { h: "jenjang_bidang", k: "degrees" },
+  { h: "tempat_kerja", k: "org", edit: true },
+  { h: "kota", k: "city", edit: true },
+  { h: "sektor", k: "sector", edit: true },
+  { h: "keahlian", k: "expertise" },
+  { h: "tautan", k: "links" },
+  { h: "catatan_alumni", k: "note" }
+];
+var READ_COL = HEADERS.length + 1;   // kolom pertama kolom bantu
+var ALL_HEADERS = HEADERS.concat(READ.map(function (c) { return c.h; }));
+
+function readable_(data) {
+  return READ.map(function (c) {
+    var v = data ? data[c.k] : "";
+    if (c.k === "degrees") v = (v || []).map(function (d) { return [d.level, d.field, d.year].filter(function (x) { return x != null && x !== ""; }).join(" "); }).join("; ");
+    else if (c.k === "expertise") v = (v || []).join(", ");
+    else if (c.k === "links") v = Object.keys(v || {}).map(function (k) { return k + ": " + v[k]; }).join("\n");
+    return cell_(v == null ? "" : v, 1000);
+  });
+}
+
 function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
-    sh.appendRow(HEADERS);
-    sh.setFrozenRows(1);
-  } else if (sh.getLastColumn() < HEADERS.length) {
-    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);   // sheet versi lama → tambah kolom keputusan
+    sh.appendRow(ALL_HEADERS);
+    format_(sh);
+  } else if (sh.getLastColumn() < ALL_HEADERS.length) {
+    sh.getRange(1, 1, 1, ALL_HEADERS.length).setValues([ALL_HEADERS]);   // sheet versi lama → tambah kolom
+    format_(sh);
   }
   return sh;
+}
+
+/* Tampilan sheet: baris judul beku, dropdown status, warna status, kolom json disembunyikan. */
+function format_(sh) {
+  sh.setFrozenRows(1);
+  sh.setFrozenColumns(COL.name);
+  sh.getRange(1, 1, 1, ALL_HEADERS.length).setFontWeight("bold").setBackground("#e8ecf6");
+  var status = sh.getRange(2, COL.status, sh.getMaxRows() - 1, 1);
+  status.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).setAllowInvalid(false).build());
+  var colors = { pending: "#fff4c2", approved: "#d6f0dc", rejected: "#f6d5d1" };
+  sh.setConditionalFormatRules(STATUSES.map(function (st) {
+    return SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(st).setBackground(colors[st]).setRanges([status]).build();
+  }));
+  sh.hideColumns(COL.json);
+  sh.setColumnWidth(COL.name, 200);
+}
+
+/* Jalankan sekali dari editor Apps Script (pilih "setup" → Run). */
+function setup() {
+  var sh = sheet_();
+  format_(sh);
+  SpreadsheetApp.getActiveSpreadsheet().setActiveSheet(sh);
 }
 
 /* Cegah formula injection: sel yang diawali = + - @ diperlakukan sebagai teks. */
@@ -70,7 +122,7 @@ function submit_(data) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    sheet_().appendRow([new Date(), "pending", cell_(data.id, 80), cell_(data.name, 120), cell_(payload, 8000), cell_(email, 120), cell_(data.lang, 5), "", "", ""]);
+    sheet_().appendRow([new Date(), "pending", cell_(data.id, 80), cell_(data.name, 120), cell_(payload, 8000), cell_(email, 120), cell_(data.lang, 5), "", "", ""].concat(readable_(data)));
   } finally {
     lock.releaseLock();
   }
@@ -87,6 +139,11 @@ function doGet() {
       var o = JSON.parse(uncell_(r[COL.json - 1]));
       delete o.contact_email;
       delete o.consent;
+      var nm = uncell_(r[COL.name - 1]).trim();
+      if (nm) o.name = nm;                                     // koreksi nama di sheet
+      if (String(r[READ_COL - 1 + 2] || "") !== "") {          // kolom bantu terisi (baris versi baru)
+        READ.forEach(function (c, i) { if (c.edit) o[c.k] = uncell_(r[READ_COL - 1 + i]).trim(); });
+      }
       out.push(o);
     } catch (err) { /* lewati baris rusak */ }
   });
@@ -179,6 +236,7 @@ function decide_(req, email) {
       if (!fixed.name) return { ok: false, error: "invalid" };
       sh.getRange(row, COL.name).setValue(cell_(fixed.name, 120));
       sh.getRange(row, COL.json).setValue(cell_(payload, 8000));
+      sh.getRange(row, READ_COL, 1, READ.length).setValues([readable_(fixed)]);
     }
     sh.getRange(row, COL.status).setValue(status);
     sh.getRange(row, COL.by, 1, 3).setValues([[cell_(email, 120), new Date(), cell_(req.note, 300)]]);
